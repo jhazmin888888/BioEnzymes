@@ -1,0 +1,1929 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BanCua Water Filter</title>
+
+    <!-- TailwindCSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: "#0e747a", // dark teal
+              secondary: "#18a7a1", // aqua
+              accent: "#c5f6f2", // light aqua
+            },
+            fontFamily: {
+              poppins: ["Poppins", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+          @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+    
+    :root {
+      --primary: #10b981;
+      --primary-dark: #059669;
+      --accent: #f59e0b;
+      --light: #f0fdf4;
+      --dark: #1f2937;
+    } 
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: var(--dark);
+    }
+
+        h1, h2, h3, h4, h5 {
+      font-family: 'Playfair Display', serif;
+    }
+
+      header img {
+        transition: transform 0.3s ease;
+      }
+
+      header img:hover {
+        transform: scale(1.05);
+      }
+
+          .hero-bg {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.9) 0%, rgba(5, 150, 105, 0.85) 100%), 
+                  url('https://images.unsplash.com/photo-1589923188651-268a35c916f6?q=80&w=1770&auto=format&fit=crop&ixlib=rb-4.0.3&s=');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+    
+
+      .success-message {
+        display: none;
+      }
+
+      .mobile-menu {
+        display: none;
+      }
+
+      .mobile-menu.active {
+        display: block;
+      }
+
+      .error-message {
+        display: none;
+        background-color: #fef2f2;
+        border: 1px solid #fecaca;
+        color: #dc2626;
+        padding: 12px;
+        border-radius: 8px;
+        margin-bottom: 16px;
+      }
+
+      /* Modal Styles */
+      .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.7);
+        z-index: 1000;
+        overflow-y: auto;
+      }
+
+      .modal-content {
+        background-color: white;
+        margin: 5% auto;
+        padding: 0;
+        border-radius: 12px;
+        width: 90%;
+        max-width: 900px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        position: relative;
+      }
+
+      .close-modal {
+        position: absolute;
+        top: 15px;
+        right: 20px;
+        font-size: 28px;
+        font-weight: bold;
+        color: #555;
+        cursor: pointer;
+        z-index: 10;
+      }
+
+      .close-modal:hover {
+        color: #000;
+      }
+
+      .modal-tabs {
+        display: flex;
+        border-bottom: 1px solid #e5e7eb;
+      }
+
+      .modal-tab {
+        padding: 15px 20px;
+        cursor: pointer;
+        font-weight: 500;
+        border-bottom: 3px solid transparent;
+      }
+
+      .modal-tab.active {
+        border-bottom-color: #0e747a;
+        color: #0e747a;
+      }
+
+      .tab-content {
+        display: none;
+        padding: 25px;
+      }
+
+      .tab-content.active {
+        display: block;
+      }
+
+      .receipt {
+        background-color: #f9f9f9;
+        border: 1px solid #ddd;
+        padding: 20px;
+        border-radius: 8px;
+        font-family: monospace;
+      }
+
+      .receipt-header {
+        text-align: center;
+        border-bottom: 1px dashed #333;
+        padding-bottom: 10px;
+        margin-bottom: 15px;
+      }
+
+      .receipt-item {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 8px;
+      }
+
+      .receipt-total {
+        border-top: 1px dashed #333;
+        padding-top: 10px;
+        margin-top: 15px;
+        font-weight: bold;
+      }
+
+      /* Order Tracker Styles */
+      .tracker-steps {
+        display: flex;
+        justify-content: space-between;
+        margin: 30px 0;
+        position: relative;
+      }
+
+      .tracker-steps::before {
+        content: '';
+        position: absolute;
+        top: 15px;
+        left: 0;
+        width: 100%;
+        height: 3px;
+        background-color: #e5e7eb;
+        z-index: 1;
+      }
+
+      .tracker-step {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: relative;
+        z-index: 2;
+      }
+
+      .step-icon {
+        width: 35px;
+        height: 35px;
+        border-radius: 50%;
+        background-color: #e5e7eb;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 8px;
+        color: #6b7280;
+      }
+
+      .step-label {
+        font-size: 0.75rem;
+        text-align: center;
+        color: #6b7280;
+      }
+
+      .tracker-step.active .step-icon {
+        background-color: #0e747a;
+        color: white;
+      }
+
+      .tracker-step.active .step-label {
+        color: #0e747a;
+        font-weight: 500;
+      }
+
+      .tracker-step.completed .step-icon {
+        background-color: #10b981;
+        color: white;
+      }
+
+      .tracker-step.completed .step-label {
+        color: #10b981;
+      }
+
+      /* Payment Options */
+      .payment-option {
+        display: flex;
+        align-items: center;
+        padding: 12px;
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+        margin-bottom: 10px;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+
+      .payment-option:hover {
+        border-color: #0e747a;
+      }
+
+      .payment-option.selected {
+        border-color: #0e747a;
+        background-color: #f0f9ff;
+      }
+
+      .payment-icon {
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 12px;
+        background-color: #f3f4f6;
+        border-radius: 6px;
+      }
+
+      .payment-details {
+        flex-grow: 1;
+      }
+
+      .payment-title {
+        font-weight: 500;
+        margin-bottom: 4px;
+      }
+
+      .payment-description {
+        font-size: 0.875rem;
+        color: #6b7280;
+      }
+    </style>
+  </head>
+
+  <body class="bg-accent/20 text-gray-800">
+    <!-- Header -->
+    <header class="bg-white shadow-md sticky top-0 z-40">
+      <div
+        class="container mx-auto px-4 py-3 flex justify-between items-center"
+      >
+      <a href="#" class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-green-400 to-emerald-600 flex items-center justify-center text-white font-bold text-lg">
+          <i class="fas fa-leaf"></i>
+        </div>
+        <div class="text-sm">
+          <div class="font-bold text-lg text-emerald-800">BioEnzyme</div>
+          <div class="text-xs text-slate-600">Clean Naturally. Live Sustainably.</div>
+        </div>
+      </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex space-x-6 font-medium">
+          <a href="#home" class="hover:text-emerald-600 transition-colors">Home</a>
+          <a href="#about" class="hover:text-emerald-600 transition-colors">About</a>
+          <a href="#products" class="hover:text-emerald-600 transition-colors"
+            >Products</a
+          >
+          <a href="#innovation" class="hover:text-emerald-600 transition-colors">Science</a>
+          <a href="#impact" class="hover:text-emerald-600 transition-colors">Impact</a>
+          <a href="#contact" class="hover:text-emerald-600 transition-colors">Contact</a>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-button" class="md:hidden text-primary">
+          <i class="fas fa-bars text-xl"></i>
+        </button>
+      </div>
+
+      <!-- Mobile Navigation Menu -->
+      <div
+        id="mobile-menu"
+        class="mobile-menu md:hidden bg-white py-4 px-4 border-t"
+      >
+        <div class="flex flex-col space-y-4 font-medium">
+          <a href="#home" class="hover:text-secondary transition py-2">Home</a>
+          <a href="about" class="hover:text-secondary transition py-2"
+            >About</a
+          >
+          <a href="#products" class="hover:text-secondary transition py-2"
+            >Products</a
+          >
+          <a href="#about" class="hover:text-secondary transition py-2"
+            >About</a
+          >
+          <a href="#contact" class="hover:text-secondary transition py-2"
+            >Contact</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+     <section 
+  id="home"
+  class="hero-bg relative min-h-screen flex items-center">
+    <div class="max-w-7xl mx-auto w-full px-6 py-12 relative z-10 grid lg:grid-cols-1 gap-12 items-center">
+      <!-- Left column: text -->
+      <div class="text-white space-y-8">
+        <div class="inline-block bg-white/20 backdrop-blur-sm text-white px-4 py-2 rounded-full text-sm font-medium mb-4">
+          <i class="fas fa-seedling mr-2"></i> Eco-Friendly Cleaning Solution
+        </div>
+        <h1 class="text-5xl sm:text-6xl font-bold leading-tight">Transform Your Cleaning with <span class="text-emerald-200">Nature's Power</span></h1>
+        <p class="max-w-xl text-slate-100/90 text-lg">Our bio-enzyme cleaner harnesses microbial fermentation to turn fruit and vegetable waste into powerful, non-toxic cleaning enzymes that are safe for your home and the planet.</p>
+        </div>
+      </div>
+
+      <!-- Right column: product showcase -->
+      <div class="relative">
+        <div class="floating-animation">
+          <img src="https://imgs.search.brave.com/oDqdBpiAt99kW_yfATzX2RWFhIH_-YiltCIUtQ6qSFs/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly90NC5m/dGNkbi5uZXQvanBn/LzAwLzQwLzk2LzA1/LzM2MF9GXzQwOTYw/NTkzX1J2YzltRlRx/UE5PaVFDa3lGMDlS/UUdMUlI3dTBhbFhz/LmpwZw" alt="Bio-Enzyme bottle" class="w-full max-w-md mx-auto rounded-2xl shadow-2xl" />
+        </div>
+        <div class="absolute -bottom-6 -left-4 bg-white/90 backdrop-blur-sm p-4 rounded-xl shadow-lg max-w-xs">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 bg-emerald-100 rounded-full flex items-center justify-center text-emerald-600">
+              <i class="fas fa-recycle"></i>
+            </div>
+            <div>
+              <div class="font-bold">1 Bottle = 1kg Waste Diverted</div>
+              <div class="text-sm text-slate-600">From landfills</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-white animate-bounce">
+      <a href="#about" class="flex flex-col items-center">
+        <span class="text-sm mb-2">Scroll to explore</span>
+        <i class="fas fa-chevron-down"></i>
+      </a>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <h2 class="text-4xl font-bold mb-4">Why Choose BioEnzyme?</h2>
+        <p class="text-lg text-slate-600">Our innovative cleaning solution combines nature's wisdom with scientific precision for a truly sustainable clean.</p>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="card-hover bg-white p-8 rounded-2xl shadow-sm border border-slate-100 text-center">
+          <div class="feature-icon mb-6">
+            <i class="fas fa-leaf"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-4">100% Natural Ingredients</h3>
+          <p class="text-slate-600">Made from fermented fruit and vegetable extracts with no synthetic chemicals or toxins.</p>
+        </div>
+        
+        <div class="card-hover bg-white p-8 rounded-2xl shadow-sm border border-slate-100 text-center">
+          <div class="feature-icon mb-6">
+            <i class="fas fa-tint"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-4">Powerful Enzyme Action</h3>
+          <p class="text-slate-600">Natural enzymes break down grease, stains, and odors at the molecular level.</p>
+        </div>
+        
+        <div class="card-hover bg-white p-8 rounded-2xl shadow-sm border border-slate-100 text-center">
+          <div class="feature-icon mb-6">
+            <i class="fas fa-globe-americas"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-4">Zero Environmental Impact</h3>
+          <p class="text-slate-600">Completely biodegradable and safe for aquatic life and ecosystems.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="py-16 section-bg">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid lg:grid-cols-1 gap-12 items-center">
+        <div>
+          <h2 class="text-4xl font-bold mb-6">What is Bio-Enzyme Cleaner?</h2>
+          <p class="text-lg text-slate-700 mb-6">Bio-Enzyme Cleaner is a revolutionary cleaning solution created through environmental biotechnology. Using microbial fermentation, we transform fruit and vegetable waste into powerful enzymes that effectively break down grease, stains, and odor-causing compounds.</p>
+          <p class="text-lg text-slate-700 mb-8">Unlike traditional chemical cleaners, our formula is completely non-toxic, biodegradable, and safe for people, pets, and the planet.</p>
+          
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 bg-emerald-100 rounded-full flex items-center justify-center text-emerald-600 flex-shrink-0">
+                <i class="fas fa-lemon"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-lg">Made from Organic Waste</h4>
+                <p class="text-slate-600">We upcycle fruit and vegetable scraps into cleaning power.</p>
+              </div>
+            </div>
+            
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 bg-emerald-100 rounded-full flex items-center justify-center text-emerald-600 flex-shrink-0">
+                <i class="fas fa-recycle"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-lg">100% Biodegradable</h4>
+                <p class="text-slate-600">Breaks down naturally without harming ecosystems.</p>
+              </div>
+            </div>
+            
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 bg-emerald-100 rounded-full flex items-center justify-center text-emerald-600 flex-shrink-0">
+                <i class="fas fa-flask"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-lg">Powered by Enzymes</h4>
+                <p class="text-slate-600">Natural enzymes target organic soils and stains.</p>
+              </div>
+            </div>
+            
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 bg-emerald-100 rounded-full flex items-center justify-center text-emerald-600 flex-shrink-0">
+                <i class="fas fa-hand-holding-heart"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-lg">Chemical-Free & Gentle</h4>
+                <p class="text-slate-600">Safe for surfaces, people, and pets.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+    <!-- Products -->
+    <section id="products" class="py-16 bg-green">
+      <div class="container mx-auto px-4 bg-green">
+        <h2 class="text-3xl font-bold text-center text-primary mb-8">
+          Eco Fiendly Solution
+        </h2>
+        <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+          <div
+            class="bg-green rounded-xl shadow-lg overflow-hidden cursor-pointer"
+            onclick="openModal('zeolite')"
+          >
+            <div class="bg-primary text-white p-5">
+              <h3 class="text-2xl font-bold">All Purpose Cleaner</h3>
+              <p class="mt-2">₱160</p>
+            </div>
+            <div class="p-6">
+            <span class="bg-emerald-100 text-emerald-800 text-sm font-medium px-3 py-1 rounded-full">Best Seller</span>
+              <ul class="list-disc list-inside space-y-2 text-gray-700">
+                <li>Perfect for kitchens, bathrooms, and all hard surfaces.</li>
+                <li>Effectively removes grease, grime, and stains.</li>
+              </ul>
+              <div class="mt-11 text-center">
+                <span class="bg-primary hover:bg-secondary text-white px-6 py-3 rounded-lg font-medium transition"
+                  >Click for more details</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="bg-white rounded-xl shadow-lg overflow-hidden cursor-pointer"
+            onclick="openModal('zeocoir')"
+          >
+            <div class="bg-secondary text-white p-5">
+              <h3 class="text-2xl font-bold">Glass & Surface Cleaner</h3>
+              <p class="mt-2">₱170</p>
+            </div>
+            <div class="p-6">
+              <ul class="list-disc list-inside space-y-2 text-gray-700">
+                <li>Streak-free formula for windows, mirrors, and glass surfaces. </li>
+                <li>Leaves a crystal-clear shine.</li>>
+              </ul>
+                <div class="mt-11 text-center">
+                <span class="bg-primary hover:bg-secondary text-white px-6 py-3 rounded-lg font-medium transition"
+                  >Click for more details</span
+                >
+              </div>
+            </div>
+          </div>
+                    <div
+            class="bg-white rounded-xl shadow-lg overflow-hidden cursor-pointer"
+            onclick="openModal('bathroom')"
+          >
+            <div class="bg-secondary text-white p-5">
+              <h3 class="text-2xl font-bold">Bathroom Cleaner</h3>
+              <p class="mt-2">₱170</p>
+            </div>
+            <div class="p-6">
+              <ul class="list-disc list-inside space-y-2 text-gray-700">
+                <li>Specifically formulated to tackle soap scum, </li>
+                <li> hard water stains, and bathroom germs. </li>
+              </ul>
+                <div class="mt-14 text-center">
+                <span class="bg-primary hover:bg-secondary text-white px-6 py-3 rounded-lg font-medium transition"
+                  >Click for more details</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Innovation / Science -->
+  <section id="innovation" class="py-16 section-bg">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <h2 class="text-4xl font-bold mb-4">The Science Behind the Clean</h2>
+        <p class="text-lg text-slate-600">Our innovative process transforms organic waste into powerful cleaning enzymes through natural fermentation.</p>
+      </div>
+      
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <div class="space-y-8">
+            <div class="process-step">
+              <h3 class="text-xl font-bold mb-2">1. Collection & Preparation</h3>
+              <p class="text-slate-600">We collect fruit and vegetable waste from local partners, then prepare it for the fermentation process.</p>
+            </div>
+            
+            <div class="process-step">
+              <h3 class="text-xl font-bold mb-2">2. Fermentation</h3>
+              <p class="text-slate-600">Organic waste is combined with sugar and water, then fermented by beneficial microbes over several weeks.</p>
+            </div>
+            
+            <div class="process-step">
+              <h3 class="text-xl font-bold mb-2">3. Enzyme Production</h3>
+              <p class="text-slate-600">During fermentation, microbes release powerful enzymes (lipase, protease, amylase) that break down organic matter.</p>
+            </div>
+            
+            <div class="process-step">
+              <h3 class="text-xl font-bold mb-2">4. Purification & Bottling</h3>
+              <p class="text-slate-600">The solution is filtered to remove solids, then bottled in eco-friendly packaging ready for use.</p>
+            </div>
+          </div>
+          
+          <div class="mt-8 p-6 rounded-xl bg-emerald-50 border border-emerald-100">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 bg-emerald-100 rounded-full flex items-center justify-center text-emerald-600 flex-shrink-0 mt-1">
+                <i class="fas fa-lightbulb"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-lg mb-2">From Waste to Worth</h4>
+                <p class="text-slate-700">Our process transforms food scraps that would otherwise end up in landfills into powerful, eco-friendly cleaning solutions.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="bg-white rounded-2xl p-8 shadow-sm">
+          <img src="https://imgs.search.brave.com/oDqdBpiAt99kW_yfATzX2RWFhIH_-YiltCIUtQ6qSFs/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly90NC5m/dGNkbi5uZXQvanBn/LzAwLzQwLzk2LzA1/LzM2MF9GXzQwOTYw/NTkzX1J2YzltRlRx/UE5PaVFDa3lGMDlS/UUdMUlI3dTBhbFhz/LmpwZw" alt="Fermentation process" class="rounded-xl mb-6" />
+          <h3 class="text-xl font-bold mb-4">The Enzyme Advantage</h3>
+          <p class="text-slate-600 mb-4">Enzymes are nature's catalysts. They accelerate chemical reactions without being consumed in the process, making them incredibly efficient cleaners.</p>
+          <ul class="space-y-3">
+            <li class="flex items-center gap-3">
+              <i class="fas fa-check text-emerald-500"></i>
+              <span>Protease enzymes break down protein-based stains</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <i class="fas fa-check text-emerald-500"></i>
+              <span>Lipase enzymes dissolve fats and grease</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <i class="fas fa-check text-emerald-500"></i>
+              <span>Amylase enzymes tackle starch-based residues</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+    <!-- Environmental Impact -->
+  <section id="impact" class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <h2 class="text-4xl font-bold mb-6">Clean Homes. Cleaner Planet.</h2>
+          <p class="text-lg text-slate-700 mb-6">Every bottle of Bio-Enzyme Cleaner prevents food waste from reaching landfills and reduces chemical pollution in waterways. By choosing this product, you contribute to a circular economy and a healthier planet.</p>
+          
+          <div class="space-y-6">
+            <div class="flex items-start gap-4">
+              <div class="w-14 h-14 bg-emerald-100 rounded-full flex items-center justify-center text-emerald-600 flex-shrink-0">
+                <i class="fas fa-recycle text-xl"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-lg mb-1">Waste Reduction</h4>
+                <p class="text-slate-600">1 Liter of BioEnzyme diverts approximately 1kg of organic waste from landfills.</p>
+              </div>
+            </div>
+            
+            <div class="flex items-start gap-4">
+              <div class="w-14 h-14 bg-emerald-100 rounded-full flex items-center justify-center text-emerald-600 flex-shrink-0">
+                <i class="fas fa-cloud text-xl"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-lg mb-1">Reduced Emissions</h4>
+                <p class="text-slate-600">Our production process generates 90% fewer harmful emissions compared to conventional cleaners.</p>
+              </div>
+            </div>
+            
+            <div class="flex items-start gap-4">
+              <div class="w-14 h-14 bg-emerald-100 rounded-full flex items-center justify-center text-emerald-600 flex-shrink-0">
+                <i class="fas fa-tint text-xl"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-lg mb-1">Water Protection</h4>
+                <p class="text-slate-600">100% biodegradable formula ensures no harm to aquatic ecosystems.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="bg-emerald-50 rounded-2xl p-8">
+          <h3 class="text-2xl font-bold mb-6 text-center">Our Environmental Impact</h3>
+          <div class="space-y-6">
+            <div>
+              <div class="flex justify-between mb-2">
+                <span class="font-medium">Organic Waste Diverted</span>
+                <span class="font-bold text-emerald-600">12,450 kg</span>
+              </div>
+              <div class="w-full bg-emerald-200 rounded-full h-3">
+                <div class="bg-emerald-600 h-3 rounded-full" style="width: 85%"></div>
+              </div>
+            </div>
+            
+            <div>
+              <div class="flex justify-between mb-2">
+                <span class="font-medium">Plastic Bottles Saved</span>
+                <span class="font-bold text-emerald-600">8,720</span>
+              </div>
+              <div class="w-full bg-emerald-200 rounded-full h-3">
+                <div class="bg-emerald-600 h-3 rounded-full" style="width: 72%"></div>
+              </div>
+            </div>
+            
+            <div>
+              <div class="flex justify-between mb-2">
+                <span class="font-medium">CO2 Emissions Reduced</span>
+                <span class="font-bold text-emerald-600">4.8 tons</span>
+              </div>
+              <div class="w-full bg-emerald-200 rounded-full h-3">
+                <div class="bg-emerald-600 h-3 rounded-full" style="width: 65%"></div>
+              </div>
+            </div>
+            
+            <div>
+              <div class="flex justify-between mb-2">
+                <span class="font-medium">Chemical Runoff Prevented</span>
+                <span class="font-bold text-emerald-600">9,100 L</span>
+              </div>
+              <div class="w-full bg-emerald-200 rounded-full h-3">
+                <div class="bg-emerald-600 h-3 rounded-full" style="width: 78%"></div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="mt-8 p-4 bg-white rounded-xl text-center">
+            <p class="text-slate-700 font-medium">Join our mission for a cleaner planet</p>
+            <p class="text-sm text-slate-600 mt-1">Every purchase contributes to our environmental initiatives</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+ <!-- Contact -->
+  <section id="contact" class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid lg:grid-cols-2 gap-12">
+        <div>
+          <h2 class="text-4xl font-bold mb-6">Get in Touch</h2>
+          <p class="text-lg text-slate-700 mb-8">Interested in our products or becoming a distributor? We'd love to hear from you!</p>
+          
+          <div class="space-y-6">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 bg-emerald-100 rounded-full flex items-center justify-center text-emerald-600 flex-shrink-0">
+                <i class="fas fa-envelope"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-lg">Email Us</h4>
+                <p class="text-slate-600">aileen@bioenzyme.com</p>
+              </div>
+            </div>
+            
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 bg-emerald-100 rounded-full flex items-center justify-center text-emerald-600 flex-shrink-0">
+                <i class="fas fa-phone"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-lg">Call Us</h4>
+                <p class="text-slate-600">09668301791</p>
+              </div>
+            </div>
+            
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 bg-emerald-100 rounded-full flex items-center justify-center text-emerald-600 flex-shrink-0">
+                <i class="fas fa-map-marker-alt"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-lg">Visit Us</h4>
+                <p class="text-slate-600">Metro Manila</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="mt-8">
+            <h4 class="font-bold text-lg mb-4">Follow Us</h4>
+            <div class="flex gap-4">
+              <a href="#" class="w-10 h-10 bg-emerald-100 rounded-full flex items-center justify-center text-emerald-600 hover:bg-emerald-200 transition-colors">
+                <i class="fab fa-facebook-f"></i>
+              </a>
+              <a href="#" class="w-10 h-10 bg-emerald-100 rounded-full flex items-center justify-center text-emerald-600 hover:bg-emerald-200 transition-colors">
+                <i class="fab fa-instagram"></i>
+              </a>
+              <a href="#" class="w-10 h-10 bg-emerald-100 rounded-full flex items-center justify-center text-emerald-600 hover:bg-emerald-200 transition-colors">
+                <i class="fab fa-twitter"></i>
+              </a>
+              <a href="#" class="w-10 h-10 bg-emerald-100 rounded-full flex items-center justify-center text-emerald-600 hover:bg-emerald-200 transition-colors">
+                <i class="fab fa-linkedin-in"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+          <!-- Formspree Form -->
+          <form
+            id="contact-form"
+            action="https://formspree.io/f/xqaywevd"
+            method="POST"
+            class="space-y-4"
+          >
+          <div>
+                <label class="block text-sm font-medium text-slate-700 mb-2">Full Name</label>
+                <input type="text"
+              name="name"
+              placeholder="Name"
+              required
+              class="w-full p-3 rounded bg-white/20 border border-white/30 focus:ring-2 focus:ring-accent outline-none">
+              </div>
+              
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-2">Email</label>
+              <input
+              type="email"
+              name="email"
+              placeholder="Email"
+              required
+              class="w-full p-3 rounded bg-white/20 border border-white/30 focus:ring-2 focus:ring-accent outline-none"
+            />
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-2">Subject</label>
+              <select class="w-full rounded-lg border-slate-200 shadow-sm p-3 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500">
+                <option>General Inquiry</option>
+                <option>Product Questions</option>
+                <option>Distributor Information</option>
+                <option>Partnership Opportunities</option>
+                <option>Other</option>
+              </select>
+            </div>
+
+            <textarea
+              name="message"
+              rows="4"
+              placeholder="How can we help you?"
+              required
+              class="w-full p-3 rounded bg-white/20 border border-white/30 focus:ring-2 focus:ring-accent outline-none"
+            ></textarea>
+            <button
+              type="submit"
+              class="btn-primary w-full text-white py-3 rounded-lg font-medium text-lg"
+            >
+              <i class="fas fa-paper-plane mr-2"></i> Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+      <!-- Footer -->
+  <footer class="py-12 bg-slate-800 text-white">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-green-400 to-emerald-600 flex items-center justify-center text-white">
+              <i class="fas fa-leaf"></i>
+            </div>
+            <div class="font-bold text-lg">BioEnzyme</div>
+          </div>
+          <p class="text-slate-300 text-sm">Clean Naturally. Live Sustainably. Our mission is to provide effective, eco-friendly cleaning solutions for a healthier planet.</p>
+        </div>
+        
+        <div>
+          <h4 class="font-bold text-lg mb-4">Quick Links</h4>
+          <ul class="space-y-2 text-slate-300">
+            <li><a href="#about" class="hover:text-white transition-colors">About Us</a></li>
+            <li><a href="#product" class="hover:text-white transition-colors">Our Products</a></li>
+            <li><a href="#innovation" class="hover:text-white transition-colors">The Science</a></li>
+            <li><a href="#impact" class="hover:text-white transition-colors">Our Impact</a></li>
+            <li><a href="#contact" class="hover:text-white transition-colors">Contact</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 class="font-bold text-lg mb-4">Products</h4>
+          <ul class="space-y-2 text-slate-300">
+            <li><a href="#" class="hover:text-white transition-colors">All-Purpose Cleaner</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Glass & Surface Cleaner</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Bathroom Cleaner</a></li>
+
+          </ul>
+        </div>
+        
+      </div>
+      
+      <div class="border-t border-slate-700 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-slate-400">
+        <div>© 2023 BioEnzyme Cleaner. All rights reserved.</div>
+        <div class="flex gap-6 mt-4 md:mt-0">
+          <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+          <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+          <a href="#" class="hover:text-white transition-colors">Cookie Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+    <!-- Zeolite Filter Modal -->
+    <div id="zeolite-modal" class="modal">
+      <div class="modal-content">
+        <span class="close-modal" onclick="closeModal('zeolite')">&times;</span>
+        <div class="modal-tabs">
+          <div
+            class="modal-tab active"
+            onclick="switchTab('zeolite', 'details')"
+          >
+            Product Details
+          </div>
+          <div class="modal-tab" onclick="switchTab('zeolite', 'order')">
+            Order Now
+          </div>
+        </div>
+
+        <div id="zeolite-details" class="tab-content active">
+          <div class="p-6">
+            <h2 class="text-2xl font-bold text-primary text-center mb-4">
+              All Purpose Cleaner
+            </h2>
+            <div class="grid md:grid-cols-2 gap-6">
+              <div>
+                <div class="aspect-w-16 aspect-h-9 rounded-lg overflow-hidden mb-4">
+                  <img 
+                    max-width="100%" 
+                    height="250" 
+                    src="all.jpg">
+                  </img>
+                </div>
+                <p class="text-gray-700 mb-4 text-center">
+                  imge of our product
+                </p>
+              </div>
+              <div>
+                <h3 class="text-xl font-semibold text-primary mb-3">
+                  Technical Specifications
+                </h3>
+                <ul class="space-y-2">
+                  <li><strong>Perfect for kitchens, bathrooms, and all hard surfaces.</strong></li>
+                  <li><strong>Effectively removes grease, grime, and stains.</strong></li>
+                </ul>
+              </div>
+            </div>
+            <div class="mt-6 text-center">
+              <button
+                onclick="switchTab('zeolite', 'order')"
+                class="bg-primary hover:bg-secondary text-white px-6 py-3 rounded-lg font-medium transition"
+              >
+                Order Now
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="zeolite-order" class="tab-content">
+          <div class="p-6">
+            <h2 class="text-2xl font-bold text-primary mb-4">
+              Order All Pupose Cleaner
+            </h2>
+            <form id="zeolite-order-form" class="space-y-4">
+              <div class="grid md:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-gray-700 mb-2">Full Name</label>
+                  <input
+                    type="text"
+                    name="name"
+                    required
+                    class="w-full p-3 rounded border border-gray-300 focus:ring-2 focus:ring-primary outline-none"
+                  />
+                </div>
+                <div>
+                  <label class="block text-gray-700 mb-2">Email</label>
+                  <input
+                    type="email"
+                    name="email"
+                    required
+                    class="w-full p-3 rounded border border-gray-300 focus:ring-2 focus:ring-primary outline-none"
+                  />
+                </div>
+              </div>
+              <div class="grid md:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-gray-700 mb-2">Phone Number</label>
+                  <input
+                    type="tel"
+                    name="phone"
+                    required
+                    class="w-full p-3 rounded border border-gray-300 focus:ring-2 focus:ring-primary outline-none"
+                  />
+                </div>
+                <div>
+                  <label class="block text-gray-700 mb-2">Quantity</label>
+                  <input
+                    type="number"
+                    name="quantity"
+                    min="1"
+                    value="1"
+                    class="w-full p-3 rounded border border-gray-300 focus:ring-2 focus:ring-primary outline-none"
+                  />
+                </div>
+              </div>
+              <div>
+                <label class="block text-gray-700 mb-2">Delivery Address</label>
+                <div class="flex space-x-2 mb-2">
+                  <button
+                    type="button"
+                    onclick="getLocation()"
+                    class="bg-secondary hover:bg-teal-500 text-white px-4 py-2 rounded font-medium"
+                  >
+                    <i class="fas fa-location-arrow mr-2"></i>Use Current
+                    Location
+                  </button>
+                  <span
+                    id="location-status"
+                    class="text-sm text-gray-600 flex items-center"
+                  ></span>
+                </div>
+                <textarea
+                  name="address"
+                  rows="3"
+                  required
+                  placeholder="Enter your complete address"
+                  class="w-full p-3 rounded border border-gray-300 focus:ring-2 focus:ring-primary outline-none"
+                ></textarea>
+              </div>
+              
+              <!-- Payment Method Selection -->
+              <div>
+                <label class="block text-gray-700 mb-2">Payment Method</label>
+                <div class="payment-option" onclick="selectPayment('gcash', 'zeolite')">
+                  <div class="payment-icon">
+                    <i class="fas fa-mobile-alt text-primary"></i>
+                  </div>
+                  <div class="payment-details">
+                    <div class="payment-title">GCash</div>
+                    <div class="payment-description">Pay via GCash app</div>
+                  </div>
+                  <input type="radio" name="payment" value="gcash" class="hidden" />
+                </div>
+                <div class="payment-option" onclick="selectPayment('cod', 'zeolite')">
+                  <div class="payment-icon">
+                    <i class="fas fa-money-bill-wave text-primary"></i>
+                  </div>
+                  <div class="payment-details">
+                    <div class="payment-title">Cash on Delivery (COD)</div>
+                    <div class="payment-description">Pay when you receive the item</div>
+                  </div>
+                  <input type="radio" name="payment" value="cod" class="hidden" />
+                </div>
+              </div>
+              
+              <div>
+                <label class="block text-gray-700 mb-2"
+                  >Additional Notes (Optional)</label
+                >
+                <textarea
+                  name="notes"
+                  rows="2"
+                  placeholder="Any special instructions for delivery"
+                  class="w-full p-3 rounded border border-gray-300 focus:ring-2 focus:ring-primary outline-none"
+                ></textarea>
+              </div>
+              <div class="flex justify-between items-center">
+                <div>
+                  <p class="text-lg font-semibold">
+                    Total: ₱<span id="zeolite-total">160</span>
+                  </p>
+                </div>
+                <button
+                  type="submit"
+                  class="bg-primary hover:bg-secondary text-white px-6 py-3 rounded-lg font-medium transition"
+                >
+                  Place Order
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ZeoCoir Filter Modal -->
+    <div id="zeocoir-modal" class="modal">
+      <div class="modal-content">
+        <span class="close-modal" onclick="closeModal('zeocoir')">&times;</span>
+        <div class="modal-tabs">
+          <div
+            class="modal-tab active"
+            onclick="switchTab('zeocoir', 'details')"
+          >
+            Product Details
+          </div>
+          <div class="modal-tab" onclick="switchTab('zeocoir', 'order')">
+            Order Now
+          </div>
+        </div>
+
+        <div id="zeocoir-details" class="tab-content active">
+          <div class="p-6">
+            <h2 class="text-2xl font-bold text-primary mb-4">
+              Glass & Surface Cleaner
+            </h2>
+            <div class="grid md:grid-cols-2 gap-6">
+              <div>
+                <div class="aspect-w-16 aspect-h-9 rounded-lg overflow-hidden mb-4">
+                  <img 
+                    max-width="100%" 
+                    height="250" 
+                    src="glass.jpg">
+                  </img>
+                </div>
+                <p class="text-gray-700 mb-4 text-center">
+                  imge of our product
+                </p>
+              </div>
+              <div>
+                <h3 class="text-xl font-semibold text-primary mb-3">
+                  Technical Specifications
+                </h3>
+                <ul class="space-y-2">
+                  <li><strong>Streak-free formula for windows, mirrors, and glass surfaces. Leaves a crystal-clear shine.</strong></li>
+                </ul>
+              </div>
+            </div>
+            <div class="mt-6 text-center">
+              <button
+                onclick="switchTab('zeocoir', 'order')"
+                class="bg-secondary hover:bg-teal-500 text-white px-6 py-3 rounded-lg font-medium transition"
+              >
+                Order Now
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="zeocoir-order" class="tab-content">
+          <div class="p-6">
+            <h2 class="text-2xl font-bold text-primary mb-4">
+              Order Glass and Surface Cleaner
+            </h2>
+            <form id="zeocoir-order-form" class="space-y-4">
+              <div class="grid md:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-gray-700 mb-2">Full Name</label>
+                  <input
+                    type="text"
+                    name="name"
+                    required
+                    class="w-full p-3 rounded border border-gray-300 focus:ring-2 focus:ring-primary outline-none"
+                  />
+                </div>
+                <div>
+                  <label class="block text-gray-700 mb-2">Email</label>
+                  <input
+                    type="email"
+                    name="email"
+                    required
+                    class="w-full p-3 rounded border border-gray-300 focus:ring-2 focus:ring-primary outline-none"
+                  />
+                </div>
+              </div>
+              <div class="grid md:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-gray-700 mb-2">Phone Number</label>
+                  <input
+                    type="tel"
+                    name="phone"
+                    required
+                    class="w-full p-3 rounded border border-gray-300 focus:ring-2 focus:ring-primary outline-none"
+                  />
+                </div>
+                <div>
+                  <label class="block text-gray-700 mb-2">Quantity</label>
+                  <input
+                    type="number"
+                    name="quantity"
+                    min="1"
+                    value="1"
+                    class="w-full p-3 rounded border border-gray-300 focus:ring-2 focus:ring-primary outline-none"
+                  />
+                </div>
+              </div>
+              <div>
+                <label class="block text-gray-700 mb-2">Delivery Address</label>
+                <div class="flex space-x-2 mb-2">
+                  <button
+                    type="button"
+                    onclick="getLocation()"
+                    class="bg-secondary hover:bg-teal-500 text-white px-4 py-2 rounded font-medium"
+                  >
+                    <i class="fas fa-location-arrow mr-2"></i>Use Current
+                    Location
+                  </button>
+                  <span
+                    id="location-status-zeocoir"
+                    class="text-sm text-gray-600 flex items-center"
+                  ></span>
+                </div>
+                <textarea
+                  name="address"
+                  rows="3"
+                  required
+                  placeholder="Enter your complete address"
+                  class="w-full p-3 rounded border border-gray-300 focus:ring-2 focus:ring-primary outline-none"
+                ></textarea>
+              </div>
+              
+              <!-- Payment Method Selection -->
+              <div>
+                <label class="block text-gray-700 mb-2">Payment Method</label>
+                <div class="payment-option" onclick="selectPayment('gcash', 'zeocoir')">
+                  <div class="payment-icon">
+                    <i class="fas fa-mobile-alt text-primary"></i>
+                  </div>
+                  <div class="payment-details">
+                    <div class="payment-title">GCash</div>
+                    <div class="payment-description">Pay via GCash app</div>
+                  </div>
+                  <input type="radio" name="payment" value="gcash" class="hidden" />
+                </div>
+                <div class="payment-option" onclick="selectPayment('cod', 'zeocoir')">
+                  <div class="payment-icon">
+                    <i class="fas fa-money-bill-wave text-primary"></i>
+                  </div>
+                  <div class="payment-details">
+                    <div class="payment-title">Cash on Delivery (COD)</div>
+                    <div class="payment-description">Pay when you receive the item</div>
+                  </div>
+                  <input type="radio" name="payment" value="cod" class="hidden" />
+                </div>
+              </div>
+              
+              <div>
+                <label class="block text-gray-700 mb-2"
+                  >Additional Notes (Optional)</label
+                >
+                <textarea
+                  name="notes"
+                  rows="2"
+                  placeholder="Any special instructions for delivery"
+                  class="w-full p-3 rounded border border-gray-300 focus:ring-2 focus:ring-primary outline-none"
+                ></textarea>
+              </div>
+              <div class="flex justify-between items-center">
+                <div>
+                  <p class="text-lg font-semibold">
+                    Total: ₱<span id="zeocoir-total">170</span>
+                  </p>
+                </div>
+                <button
+                  type="submit"
+                  class="bg-secondary hover:bg-teal-500 text-white px-6 py-3 rounded-lg font-medium transition"
+                >
+                  Place Order
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+        <!-- Bathroom Filter Modal -->
+    <div id="bathroom-modal" class="modal">
+      <div class="modal-content">
+        <span class="close-modal" onclick="closeModal('bathroom')">&times;</span>
+        <div class="modal-tabs">
+          <div
+            class="modal-tab active"
+            onclick="switchTab('bathroom', 'details')"
+          >
+            Product Details
+          </div>
+          <div class="modal-tab" onclick="switchTab('bathroom', 'order')">
+            Order Now
+          </div>
+        </div>
+
+        <div id="bathroom-details" class="tab-content active">
+          <div class="p-6">
+            <h2 class="text-2xl font-bold text-primary mb-4">
+              Bathroom Cleaner
+            </h2>
+            <div class="grid md:grid-cols-2 gap-6">
+              <div>
+                <div class="aspect-w-16 aspect-h-9 rounded-lg overflow-hidden mb-4">
+                  <img 
+                    max-width="100%" 
+                    height="250" 
+                    src="bathroom.jpg">
+                  </img>
+                </div>
+                <p class="text-gray-700 mb-4 text-center">
+                  imge of our product
+                </p>
+              </div>
+              <div>
+                <h3 class="text-xl font-semibold text-primary mb-3">
+                  Technical Specifications
+                </h3>
+                <ul class="space-y-2">
+                  <li><strong>Specifically formulated to tackle soap scum, hard water stains, and bathroom germs.</strong></li>
+                </ul>
+              </div>
+            </div>
+            <div class="mt-6 text-center">
+              <button
+                onclick="switchTab('bathroom', 'order')"
+                class="bg-secondary hover:bg-teal-500 text-white px-6 py-3 rounded-lg font-medium transition"
+              >
+                Order Now
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="bathroom-order" class="tab-content">
+          <div class="p-6">
+            <h2 class="text-2xl font-bold text-primary mb-4">
+              Order Bathroom Cleaner
+            </h2>
+            <form id="bathroom-order-form" class="space-y-4">
+              <div class="grid md:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-gray-700 mb-2">Full Name</label>
+                  <input
+                    type="text"
+                    name="name"
+                    required
+                    class="w-full p-3 rounded border border-gray-300 focus:ring-2 focus:ring-primary outline-none"
+                  />
+                </div>
+                <div>
+                  <label class="block text-gray-700 mb-2">Email</label>
+                  <input
+                    type="email"
+                    name="email"
+                    required
+                    class="w-full p-3 rounded border border-gray-300 focus:ring-2 focus:ring-primary outline-none"
+                  />
+                </div>
+              </div>
+              <div class="grid md:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-gray-700 mb-2">Phone Number</label>
+                  <input
+                    type="tel"
+                    name="phone"
+                    required
+                    class="w-full p-3 rounded border border-gray-300 focus:ring-2 focus:ring-primary outline-none"
+                  />
+                </div>
+                <div>
+                  <label class="block text-gray-700 mb-2">Quantity</label>
+                  <input
+                    type="number"
+                    name="quantity"
+                    min="1"
+                    value="1"
+                    class="w-full p-3 rounded border border-gray-300 focus:ring-2 focus:ring-primary outline-none"
+                  />
+                </div>
+              </div>
+              <div>
+                <label class="block text-gray-700 mb-2">Delivery Address</label>
+                <div class="flex space-x-2 mb-2">
+                  <button
+                    type="button"
+                    onclick="getLocation()"
+                    class="bg-secondary hover:bg-teal-500 text-white px-4 py-2 rounded font-medium"
+                  >
+                    <i class="fas fa-location-arrow mr-2"></i>Use Current
+                    Location
+                  </button>
+                  <span
+                    id="location-status-zeocoir"
+                    class="text-sm text-gray-600 flex items-center"
+                  ></span>
+                </div>
+                <textarea
+                  name="address"
+                  rows="3"
+                  required
+                  placeholder="Enter your complete address"
+                  class="w-full p-3 rounded border border-gray-300 focus:ring-2 focus:ring-primary outline-none"
+                ></textarea>
+              </div>
+              
+              <!-- Payment Method Selection -->
+              <div>
+                <label class="block text-gray-700 mb-2">Payment Method</label>
+                <div class="payment-option" onclick="selectPayment('gcash', 'zeocoir')">
+                  <div class="payment-icon">
+                    <i class="fas fa-mobile-alt text-primary"></i>
+                  </div>
+                  <div class="payment-details">
+                    <div class="payment-title">GCash</div>
+                    <div class="payment-description">Pay via GCash app</div>
+                  </div>
+                  <input type="radio" name="payment" value="gcash" class="hidden" />
+                </div>
+                <div class="payment-option" onclick="selectPayment('cod', 'zeocoir')">
+                  <div class="payment-icon">
+                    <i class="fas fa-money-bill-wave text-primary"></i>
+                  </div>
+                  <div class="payment-details">
+                    <div class="payment-title">Cash on Delivery (COD)</div>
+                    <div class="payment-description">Pay when you receive the item</div>
+                  </div>
+                  <input type="radio" name="payment" value="cod" class="hidden" />
+                </div>
+              </div>
+              
+              <div>
+                <label class="block text-gray-700 mb-2"
+                  >Additional Notes (Optional)</label
+                >
+                <textarea
+                  name="notes"
+                  rows="2"
+                  placeholder="Any special instructions for delivery"
+                  class="w-full p-3 rounded border border-gray-300 focus:ring-2 focus:ring-primary outline-none"
+                ></textarea>
+              </div>
+              <div class="flex justify-between items-center">
+                <div>
+                  <p class="text-lg font-semibold">
+                    Total: ₱<span id="zeocoir-total">170</span>
+                  </p>
+                </div>
+                <button
+                  type="submit"
+                  class="bg-secondary hover:bg-teal-500 text-white px-6 py-3 rounded-lg font-medium transition"
+                >
+                  Place Order
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Order Receipt Modal -->
+    <div id="receipt-modal" class="modal">
+      <div class="modal-content" style="max-width: 500px">
+        <span class="close-modal" onclick="closeModal('receipt')">&times;</span>
+        <div class="p-6">
+          <h2 class="text-2xl font-bold text-primary mb-4 text-center">
+            Order Confirmation
+          </h2>
+          <div class="receipt">
+            <div class="receipt-header">
+              <h3 class="text-xl font-bold">BioEnzyme</h3>
+              <p>Order Receipt</p>
+              <p id="receipt-date" class="text-sm"></p>
+              <p id="receipt-order-id" class="text-sm font-semibold"></p>
+            </div>
+            <div class="receipt-item">
+              <span>Product:</span>
+              <span id="receipt-product"></span>
+            </div>
+            <div class="receipt-item">
+              <span>Quantity:</span>
+              <span id="receipt-quantity"></span>
+            </div>
+            <div class="receipt-item">
+              <span>Unit Price:</span>
+              <span id="receipt-unit-price"></span>
+            </div>
+            <div class="receipt-item">
+              <span>Payment Method:</span>
+              <span id="receipt-payment"></span>
+            </div>
+            <div class="receipt-total">
+              <span>Total:</span>
+              <span id="receipt-total"></span>
+            </div>
+            <div class="mt-4">
+              <p><strong>Delivery Address:</strong></p>
+              <p id="receipt-address" class="text-sm"></p>
+            </div>
+            <div class="mt-4 text-center">
+              <p class="text-sm">Thank you for your order!</p>
+              <p class="text-sm">
+                We will contact you within 24 hours to confirm delivery details.
+              </p>
+            </div>
+          </div>
+          <div class="mt-6 text-center">
+            <button
+              onclick="closeModal('receipt')"
+              class="bg-primary hover:bg-secondary text-white px-6 py-2 rounded-lg font-medium transition"
+            >
+              Close
+            </button>
+            <button
+              onclick="showOrderTracker()"
+              class="ml-2 bg-secondary hover:bg-teal-500 text-white px-6 py-2 rounded-lg font-medium transition"
+            >
+              <i class="fas fa-shipping-fast mr-2"></i>Track Order
+            </button>
+            <button
+              onclick="printReceipt()"
+              class="ml-2 bg-gray-200 hover:bg-gray-300 text-gray-800 px-6 py-2 rounded-lg font-medium transition"
+            >
+              <i class="fas fa-print mr-2"></i>Print Receipt
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Order Tracker Modal -->
+    <div id="tracker-modal" class="modal">
+      <div class="modal-content" style="max-width: 600px">
+        <span class="close-modal" onclick="closeModal('tracker')">&times;</span>
+        <div class="p-6">
+          <h2 class="text-2xl font-bold text-primary mb-4 text-center">
+            Track Your Order
+          </h2>
+          <div class="text-center mb-6">
+            <p class="text-gray-700">Order ID: <span id="tracker-order-id" class="font-semibold"></span></p>
+            <p class="text-gray-700">Product: <span id="tracker-product" class="font-semibold"></span></p>
+          </div>
+          
+          <!-- Order Tracker Steps -->
+          <div class="tracker-steps">
+            <div class="tracker-step completed" id="step-ordered">
+              <div class="step-icon">
+                <i class="fas fa-shopping-cart"></i>
+              </div>
+              <div class="step-label">Ordered</div>
+            </div>
+            <div class="tracker-step active" id="step-confirmed">
+              <div class="step-icon">
+                <i class="fas fa-check-circle"></i>
+              </div>
+              <div class="step-label">Confirmed</div>
+            </div>
+            <div class="tracker-step" id="step-processing">
+              <div class="step-icon">
+                <i class="fas fa-cog"></i>
+              </div>
+              <div class="step-label">Processing</div>
+            </div>
+            <div class="tracker-step" id="step-shipped">
+              <div class="step-icon">
+                <i class="fas fa-shipping-fast"></i>
+              </div>
+              <div class="step-label">Shipped</div>
+            </div>
+            <div class="tracker-step" id="step-delivered">
+              <div class="step-icon">
+                <i class="fas fa-home"></i>
+              </div>
+              <div class="step-label">Delivered</div>
+            </div>
+          </div>
+          
+          <div class="mt-8 bg-accent/30 p-4 rounded-lg">
+            <h3 class="text-lg font-semibold text-primary mb-2">Estimated Delivery</h3>
+            <p id="estimated-delivery" class="text-gray-700"></p>
+          </div>
+          
+          <div class="mt-6 text-center">
+            <button
+              onclick="closeModal('tracker')"
+              class="bg-primary hover:bg-secondary text-white px-6 py-2 rounded-lg font-medium transition"
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Mobile menu toggle
+      document
+        .getElementById("mobile-menu-button")
+        .addEventListener("click", function () {
+          document.getElementById("mobile-menu").classList.toggle("active");
+        });
+
+      // Close mobile menu when clicking on a link
+      document.querySelectorAll("#mobile-menu a").forEach((link) => {
+        link.addEventListener("click", function () {
+          document.getElementById("mobile-menu").classList.remove("active");
+        });
+      });
+
+      // Handle form submission
+      document
+        .getElementById("contact-form")
+        .addEventListener("submit", async function (e) {
+          e.preventDefault();
+
+          // Hide any previous error messages
+          document.getElementById("error-message").style.display = "none";
+
+          // Show loading state
+          const submitBtn = this.querySelector('button[type="submit"]');
+          const originalText = submitBtn.textContent;
+          submitBtn.textContent = "Sending...";
+          submitBtn.disabled = true;
+
+          try {
+            // Submit to Formspree
+            const formData = new FormData(this);
+            const response = await fetch(this.action, {
+              method: "POST",
+              body: formData,
+              headers: {
+                Accept: "application/json",
+              },
+            });
+
+            if (response.ok) {
+              // Hide form and show success message
+              document.getElementById("contact-form").style.display = "none";
+              document.getElementById("success-message").style.display =
+                "block";
+
+              // Reset the form
+              this.reset();
+            } else {
+              // Show error message
+              document.getElementById("error-message").style.display = "block";
+              document.getElementById("error-text").textContent =
+                "There was an error sending your message. Please try again.";
+            }
+          } catch (error) {
+            // Show error message
+            document.getElementById("error-message").style.display = "block";
+            document.getElementById("error-text").textContent =
+              "Network error. Please check your connection and try again.";
+          } finally {
+            // Reset button
+            submitBtn.textContent = originalText;
+            submitBtn.disabled = false;
+          }
+        });
+
+      // Function to show form again
+      function showFormAgain() {
+        document.getElementById("success-message").style.display = "none";
+        document.getElementById("contact-form").style.display = "block";
+        document.getElementById("contact-form").reset();
+      }
+
+      // Modal functions
+      function openModal(product) {
+        document.getElementById(`${product}-modal`).style.display = "block";
+        // Reset to details tab
+        switchTab(product, "details");
+      }
+
+      function closeModal(product) {
+        document.getElementById(`${product}-modal`).style.display = "none";
+      }
+
+      function switchTab(product, tab) {
+        // Hide all tabs
+        document
+          .querySelectorAll(`#${product}-modal .tab-content`)
+          .forEach((tabContent) => {
+            tabContent.classList.remove("active");
+          });
+
+        // Show selected tab
+        document.getElementById(`${product}-${tab}`).classList.add("active");
+
+        // Update tab navigation
+        document
+          .querySelectorAll(`#${product}-modal .modal-tab`)
+          .forEach((modalTab) => {
+            modalTab.classList.remove("active");
+          });
+
+        event.target.classList.add("active");
+
+        // Update total price if on order tab
+        if (tab === "order") {
+          updateTotalPrice(product);
+        }
+      }
+
+      // Update total price based on quantity
+      function updateTotalPrice(product) {
+        const quantityInput = document.querySelector(
+          `#${product}-order-form input[name="quantity"]`
+        );
+        const totalElement = document.getElementById(`${product}-total`);
+
+        const basePrice = product === "zeolite" ? 160 : 170;
+
+        quantityInput.addEventListener("input", function () {
+          const quantity = parseInt(this.value) || 1;
+          const total = basePrice * quantity;
+          totalElement.textContent = total.toLocaleString();
+        });
+      }
+
+      // Get user's current location
+      function getLocation() {
+        const statusElement = document.getElementById("location-status");
+        const statusElementZeoCoir = document.getElementById(
+          "location-status-zeocoir"
+        );
+
+        if (navigator.geolocation) {
+          statusElement.innerHTML =
+            '<i class="fas fa-spinner fa-spin mr-1"></i> Getting location...';
+          if (statusElementZeoCoir) {
+            statusElementZeoCoir.innerHTML =
+              '<i class="fas fa-spinner fa-spin mr-1"></i> Getting location...';
+          }
+
+          navigator.geolocation.getCurrentPosition(
+            function (position) {
+              const latitude = position.coords.latitude;
+              const longitude = position.coords.longitude;
+
+              // Use reverse geocoding to get address (using a free service)
+              fetch(
+                `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${latitude}&longitude=${longitude}&localityLanguage=en`
+              )
+                .then((response) => response.json())
+                .then((data) => {
+                  const address = `${data.locality}, ${data.city}, ${data.principalSubdivision}, ${data.countryName}`;
+
+                  // Fill address fields in both forms
+                  document
+                    .querySelectorAll('textarea[name="address"]')
+                    .forEach((field) => {
+                      field.value = address;
+                    });
+
+                  statusElement.innerHTML =
+                    '<i class="fas fa-check-circle text-green-500 mr-1"></i> Location found';
+                  if (statusElementZeoCoir) {
+                    statusElementZeoCoir.innerHTML =
+                      '<i class="fas fa-check-circle text-green-500 mr-1"></i> Location found';
+                  }
+                })
+                .catch((error) => {
+                  console.error("Error getting address:", error);
+                  statusElement.innerHTML =
+                    '<i class="fas fa-exclamation-triangle text-yellow-500 mr-1"></i> Location found but address not available';
+                  if (statusElementZeoCoir) {
+                    statusElementZeoCoir.innerHTML =
+                      '<i class="fas fa-exclamation-triangle text-yellow-500 mr-1"></i> Location found but address not available';
+                  }
+                });
+            },
+            function (error) {
+              console.error("Error getting location:", error);
+              statusElement.innerHTML =
+                '<i class="fas fa-times-circle text-red-500 mr-1"></i> Location access denied';
+              if (statusElementZeoCoir) {
+                statusElementZeoCoir.innerHTML =
+                  '<i class="fas fa-times-circle text-red-500 mr-1"></i> Location access denied';
+              }
+            }
+          );
+        } else {
+          statusElement.innerHTML =
+            '<i class="fas fa-times-circle text-red-500 mr-1"></i> Geolocation not supported';
+          if (statusElementZeoCoir) {
+            statusElementZeoCoir.innerHTML =
+              '<i class="fas fa-times-circle text-red-500 mr-1"></i> Geolocation not supported';
+          }
+        }
+      }
+
+      // Select payment method
+      function selectPayment(method, product) {
+        // Remove selected class from all payment options in this form
+        document.querySelectorAll(`#${product}-order-form .payment-option`).forEach(option => {
+          option.classList.remove('selected');
+        });
+        
+        // Add selected class to clicked option
+        event.currentTarget.classList.add('selected');
+        
+        // Set the radio button as checked
+        const radio = event.currentTarget.querySelector('input[type="radio"]');
+        radio.checked = true;
+      }
+
+      // Handle order form submissions
+      document
+        .getElementById("zeolite-order-form")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          processOrder("zeolite", 160);
+        });
+
+      document
+        .getElementById("zeocoir-order-form")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          processOrder("zeocoir", 170);
+        });
+
+              document
+        .getElementById("bathroom-order-form")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          processOrder("bathroom", 170);
+        });
+
+      function processOrder(product, price) {
+        const form = document.getElementById(`${product}-order-form`);
+        const formData = new FormData(form);
+        const quantity = parseInt(formData.get("quantity")) || 1;
+        const total = price * quantity;
+        const paymentMethod = formData.get("payment");
+        
+        if (!paymentMethod) {
+          alert('Please select a payment method');
+          return;
+        }
+
+        // Generate order ID
+        const orderId = 'BC' + Date.now().toString().slice(-6);
+
+        // Show receipt
+        document.getElementById("receipt-product").textContent =
+          product === "zeolite" ? "All Purpose Cleaner" : "Glass & surface Cleaner" , "Bathroom Cleaner";
+        document.getElementById("receipt-quantity").textContent = quantity;
+        document.getElementById(
+          "receipt-unit-price"
+        ).textContent = `₱${price.toLocaleString()}`;
+        document.getElementById(
+          "receipt-total"
+        ).textContent = `₱${total.toLocaleString()}`;
+        document.getElementById("receipt-address").textContent =
+          formData.get("address");
+        document.getElementById("receipt-payment").textContent =
+          paymentMethod === 'gcash' ? 'GCash' : 'Cash on Delivery';
+        document.getElementById("receipt-order-id").textContent = `Order ID: ${orderId}`;
+
+        // Set current date
+        const now = new Date();
+        document.getElementById("receipt-date").textContent =
+          now.toLocaleDateString() + " " + now.toLocaleTimeString();
+
+        // Close product modal and open receipt modal
+        closeModal(product);
+        document.getElementById("receipt-modal").style.display = "block";
+
+        // Submit to Formspree (you would use your actual Formspree endpoint)
+        // This is a placeholder - replace with your actual Formspree URL
+        const orderData = {
+          product: product === "zeolite" ? "All Purpose Cleaner" : "Glass & Stain Cleaner",
+          quantity: quantity,
+          total: total,
+          name: formData.get("name"),
+          email: formData.get("email"),
+          phone: formData.get("phone"),
+          address: formData.get("address"),
+          notes: formData.get("notes"),
+          payment: paymentMethod,
+          orderId: orderId
+        };
+
+        // Uncomment and replace with your Formspree endpoint when ready
+        
+            fetch('https://formspree.io/f/mnngrvqk', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(orderData)
+            });
+            
+
+        // Reset form
+        form.reset();
+      }
+
+      // Show order tracker
+      function showOrderTracker() {
+        const product = document.getElementById("receipt-product").textContent;
+        const orderId = document.getElementById("receipt-order-id").textContent.replace('Order ID: ', '');
+        
+        document.getElementById("tracker-product").textContent = product;
+        document.getElementById("tracker-order-id").textContent = orderId;
+        
+        // Set estimated delivery date (3-5 days from now)
+        const deliveryDate = new Date();
+        deliveryDate.setDate(deliveryDate.getDate() + 4); // 4 days from now
+        document.getElementById("estimated-delivery").textContent = 
+          deliveryDate.toLocaleDateString('en-PH', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+        
+        // Close receipt modal and open tracker
+        closeModal('receipt');
+        document.getElementById("tracker-modal").style.display = "block";
+      }
+
+      function printReceipt() {
+        const receiptContent = document.querySelector(".receipt").innerHTML;
+        const originalContent = document.body.innerHTML;
+
+        document.body.innerHTML = `
+                <div style="padding: 20px; font-family: Arial, sans-serif;">
+                    <h2 style="text-align: center; margin-bottom: 20px;">BanCua Water Filter - Order Receipt</h2>
+                    ${receiptContent}
+                </div>
+            `;
+
+        window.print();
+        document.body.innerHTML = originalContent;
+        // Re-initialize event listeners after printing
+        initializeEventListeners();
+      }
+
+      // Re-initialize event listeners after printing (since innerHTML resets them)
+      function initializeEventListeners() {
+        // Re-add your event listeners here if needed after printing
+      }
+
+      // Close modal when clicking outside
+      window.onclick = function (event) {
+        if (event.target.classList.contains("modal")) {
+          event.target.style.display = "none";
+        }
+      };
+    </script>
+  </body>
+</html>
